@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planty — Bring the Wild Indoors</title>
+  <title>Planty — Dress for the Garden You Want</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --amber:   #F4A836;
-      --green:   #2D6A4F;
-      --terra:   #E07B54;
-      --cream:   #FDF6E3;
-      --dark:    #1A1A14;
-      --mid:     #5C5C4A;
+      --amber:  #F4A836;
+      --green:  #2D6A4F;
+      --terra:  #E07B54;
+      --cream:  #FDF6E3;
+      --dark:   #1A1A14;
+      --mid:    #5C5C4A;
+      --light:  #F5EDD6;
     }
 
     html { scroll-behavior: smooth; }
@@ -29,28 +29,23 @@
       overflow-x: hidden;
     }
 
-    /* ── Typography helpers ── */
     .display {
       font-family: 'Playfair Display', serif;
       font-weight: 900;
       line-height: 1.05;
     }
-    .serif { font-family: 'Playfair Display', serif; }
 
-    /* ── Fade-in on scroll ── */
+    /* ── Scroll reveal ── */
     .reveal {
       opacity: 0;
-      transform: translateY(36px);
-      transition: opacity .7s ease, transform .7s ease;
+      transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
+    .reveal.visible { opacity: 1; transform: none; }
 
-    /* ══════════════════════════════════════════
+    /* ══════════════════
        NAV
-    ══════════════════════════════════════════ */
+    ══════════════════ */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -59,9 +54,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 18px 48px;
-      background: rgba(253,246,227,.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(45,106,79,.12);
+      background: rgba(253,246,227,.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(45,106,79,.1);
+      transition: padding .3s;
     }
     .nav-logo {
       font-family: 'Playfair Display', serif;
@@ -73,21 +69,21 @@
     }
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 28px;
       list-style: none;
     }
     .nav-links a {
-      font-size: .875rem;
+      font-size: .825rem;
       font-weight: 500;
       color: var(--mid);
       text-decoration: none;
-      letter-spacing: .04em;
+      letter-spacing: .05em;
       text-transform: uppercase;
       transition: color .2s;
     }
     .nav-links a:hover { color: var(--green); }
     .nav-cta {
-      background: var(--amber);
+      background: var(--amber) !important;
       color: var(--dark) !important;
       padding: 10px 22px;
       border-radius: 100px;
@@ -96,72 +92,25 @@
     }
     .nav-cta:hover { background: var(--terra) !important; transform: translateY(-1px); color: #fff !important; }
 
-    /* ══════════════════════════════════════════
-       1. HERO
-    ══════════════════════════════════════════ */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 140px 24px 80px;
-      position: relative;
-      overflow: hidden;
-      background: var(--cream);
-    }
-    .hero-bg-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      pointer-events: none;
-    }
-    .blob1 { width: 560px; height: 560px; background: rgba(244,168,54,.22); top: -140px; left: -160px; }
-    .blob2 { width: 400px; height: 400px; background: rgba(45,106,79,.15); bottom: -80px; right: -80px; }
-    .blob3 { width: 280px; height: 280px; background: rgba(224,123,84,.18); top: 60%; left: 50%; transform: translateX(-50%); }
-
-    .hero-inner { position: relative; max-width: 820px; }
-    .hero-tag {
-      display: inline-block;
-      background: var(--green);
-      color: #fff;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 100px;
-      margin-bottom: 28px;
-    }
-    .hero h1 {
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      color: var(--dark);
-      margin-bottom: 24px;
-      letter-spacing: -.03em;
-    }
-    .hero h1 em { color: var(--terra); font-style: italic; }
-    .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--mid);
-      max-width: 520px;
-      margin: 0 auto 44px;
-      line-height: 1.6;
-      font-weight: 300;
-    }
+    /* ══════════════════
+       BUTTONS
+    ══════════════════ */
     .btn {
       display: inline-block;
-      padding: 16px 40px;
+      padding: 15px 38px;
       border-radius: 100px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: .95rem;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform .2s, box-shadow .2s, background .25s;
+      font-family: inherit;
+      transition: transform .2s, box-shadow .2s, background .25s, color .2s;
     }
     .btn-primary {
       background: var(--amber);
       color: var(--dark);
-      box-shadow: 0 4px 20px rgba(244,168,54,.4);
+      box-shadow: 0 4px 20px rgba(244,168,54,.38);
     }
     .btn-primary:hover {
       background: #e8941e;
@@ -172,61 +121,276 @@
       background: transparent;
       color: var(--green);
       border: 2px solid var(--green);
-      margin-left: 16px;
     }
     .btn-outline:hover {
       background: var(--green);
       color: #fff;
       transform: translateY(-3px);
     }
-    .hero-scroll {
-      margin-top: 64px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--mid);
-      font-size: .8rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      opacity: .6;
+    .btn-white {
+      background: #fff;
+      color: var(--dark);
     }
-    .hero-scroll span { display: block; width: 1px; height: 48px; background: var(--mid); opacity: .4; animation: scrollLine 1.6s ease-in-out infinite; }
-    @keyframes scrollLine { 0%,100%{transform:scaleY(1);opacity:.4} 50%{transform:scaleY(.4);opacity:.15} }
+    .btn-white:hover {
+      background: var(--amber);
+      transform: translateY(-3px);
+    }
 
-    /* ══════════════════════════════════════════
-       2. NEW IN — 4 featured products
-    ══════════════════════════════════════════ */
+    /* ── Section labels ── */
     .section-label {
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .14em;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--terra);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .section-heading {
       font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: -.02em;
-      line-height: 1.1;
+      letter-spacing: -.025em;
+      line-height: 1.08;
     }
 
+    /* ══════════════════
+       1. HERO
+    ══════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 64px 80px;
+      position: relative;
+      overflow: hidden;
+      gap: 48px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 500px at -10% 20%, rgba(244,168,54,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 110% 80%, rgba(45,106,79,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-left { position: relative; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 26px;
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      margin-bottom: 22px;
+      letter-spacing: -.035em;
+    }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 460px;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 52px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(45,106,79,.12);
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: .78rem; color: var(--mid); margin-top: 4px; letter-spacing: .04em; }
+
+    /* Hero right — stacked product mosaic */
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+      position: relative;
+    }
+    .hero-card {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .hero-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 48px rgba(0,0,0,.13); }
+    .hero-card:nth-child(1) { grid-row: span 2; aspect-ratio: 2/3; }
+    .hero-card:nth-child(2) { aspect-ratio: 4/3; }
+    .hero-card:nth-child(3) { aspect-ratio: 4/3; }
+
+    .hc-bg1 { background: linear-gradient(155deg, #fde68a 0%, #E07B54 55%, #c44d27 100%); }
+    .hc-bg2 { background: linear-gradient(155deg, #d8f3dc 0%, #2D6A4F 100%); }
+    .hc-bg3 { background: linear-gradient(155deg, #fdebd0 0%, #c69c6d 100%); }
+
+    .hero-card-emoji { font-size: 4.5rem; opacity: .75; }
+    .hero-card-label {
+      position: absolute;
+      bottom: 14px; left: 14px;
+      background: rgba(253,246,227,.92);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: .04em;
+    }
+    .hero-card-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--amber);
+      color: var(--dark);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    /* ══════════════════
+       MARQUEE BAND
+    ══════════════════ */
+    .marquee-band {
+      background: var(--green);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+    }
+    .marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+
+    /* ══════════════════
+       2. SHOP BY CATEGORY
+    ══════════════════ */
+    .categories {
+      padding: 96px 48px;
+      background: var(--cream);
+    }
+    .categories-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+    .categories-header a {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 2px;
+      transition: color .2s;
+    }
+    .categories-header a:hover { color: var(--terra); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 14px;
+    }
+    .cat-tile {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .cat-icon {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .cat-tile:hover .cat-icon { transform: translateY(-5px) scale(1.04); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+    .cat-name {
+      font-size: .78rem;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: .04em;
+      color: var(--dark);
+    }
+
+    .ci1 { background: linear-gradient(145deg, #fde68a, #F4A836); }
+    .ci2 { background: linear-gradient(145deg, #d8f3dc, #2D6A4F); }
+    .ci3 { background: linear-gradient(145deg, #dbeafe, #93c5fd); }
+    .ci4 { background: linear-gradient(145deg, #fed7aa, #E07B54); }
+    .ci5 { background: linear-gradient(145deg, #fce7f3, #ec4899); }
+    .ci6 { background: linear-gradient(145deg, #e0e7ff, #818cf8); }
+    .ci7 { background: linear-gradient(145deg, #fef9c3, #fbbf24); }
+
+    /* ══════════════════
+       3. NEW IN
+    ══════════════════ */
     .new-in {
-      padding: 100px 48px;
+      padding: 96px 48px;
       background: #fff;
     }
     .new-in-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
     .new-in-header a {
-      font-size: .875rem;
+      font-size: .85rem;
       font-weight: 600;
       color: var(--green);
       text-decoration: none;
-      letter-spacing: .04em;
       border-bottom: 2px solid var(--amber);
       padding-bottom: 2px;
       transition: color .2s;
@@ -239,61 +403,64 @@
       gap: 28px;
     }
     .product-card {
-      position: relative;
-      cursor: pointer;
       text-decoration: none;
       color: inherit;
+      cursor: pointer;
     }
     .product-img {
       width: 100%;
       aspect-ratio: 3/4;
-      background: var(--cream);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       margin-bottom: 16px;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .product-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .product-img-inner {
+      font-size: 5rem;
+      opacity: .72;
       transition: transform .5s ease;
-      display: block;
     }
-    .product-card:hover .product-img img { transform: scale(1.07); }
+    .product-card:hover .product-img-inner { transform: scale(1.1); }
     .product-badge {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px; left: 12px;
       background: var(--terra);
       color: #fff;
-      font-size: .7rem;
+      font-size: .66rem;
       font-weight: 700;
       letter-spacing: .08em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 100px;
     }
+    .product-wishlist {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(253,246,227,.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .product-card:hover .product-wishlist { opacity: 1; }
     .product-name {
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
+      font-size: 1rem;
+      margin-bottom: 3px;
     }
-    .product-sub {
-      font-size: .825rem;
-      color: var(--mid);
-      margin-bottom: 10px;
-    }
-    .product-price {
-      font-weight: 600;
-      color: var(--green);
-      font-size: .95rem;
-    }
+    .product-sub { font-size: .8rem; color: var(--mid); margin-bottom: 8px; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .product-price { font-weight: 700; color: var(--green); font-size: .92rem; }
     .product-shop {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: .8rem;
+      font-size: .75rem;
       font-weight: 600;
       color: var(--dark);
       letter-spacing: .06em;
@@ -303,55 +470,41 @@
     }
     .product-card:hover .product-shop { color: var(--terra); border-color: var(--terra); }
 
-    /* Placeholder images using CSS gradients */
-    .img-plant1 { background: linear-gradient(135deg, #a8d5a2 0%, #2D6A4F 100%); }
-    .img-plant2 { background: linear-gradient(135deg, #f5cba7 0%, #E07B54 100%); }
-    .img-plant3 { background: linear-gradient(135deg, #fdebd0 0%, #F4A836 100%); }
-    .img-plant4 { background: linear-gradient(135deg, #d5e8d4 0%, #52b788 100%); }
+    .pg1 { background: linear-gradient(145deg, #fde68a 0%, #F4A836 100%); }
+    .pg2 { background: linear-gradient(145deg, #d8f3dc 0%, #2D6A4F 100%); }
+    .pg3 { background: linear-gradient(145deg, #fce7f3 0%, #E07B54 100%); }
+    .pg4 { background: linear-gradient(145deg, #dbeafe 0%, #6ea8c9 100%); }
 
-    .placeholder-plant {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      opacity: .7;
-    }
-
-    /* ══════════════════════════════════════════
-       3. SHOP THE LOOK
-    ══════════════════════════════════════════ */
+    /* ══════════════════
+       4. SHOP THE LOOK
+    ══════════════════ */
     .look {
-      padding: 100px 48px;
+      padding: 96px 48px;
       background: var(--cream);
     }
     .look-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 64px;
+      gap: 72px;
       align-items: center;
       max-width: 1200px;
       margin: 0 auto;
     }
-    .look-image-wrap {
-      position: relative;
-    }
+    .look-image-wrap { position: relative; }
     .look-main-img {
       width: 100%;
-      aspect-ratio: 4/5;
-      border-radius: 20px;
+      aspect-ratio: 3/4;
+      border-radius: 24px;
       overflow: hidden;
-      background: linear-gradient(145deg, #b7e4c7 0%, #2D6A4F 60%, #1b4332 100%);
+      background: linear-gradient(160deg, #fde68a 0%, #E07B54 40%, #c44d27 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 6rem;
+      font-size: 7rem;
     }
     .look-dot {
       position: absolute;
-      width: 32px;
-      height: 32px;
+      width: 30px; height: 30px;
       background: #fff;
       border: 3px solid var(--amber);
       border-radius: 50%;
@@ -360,41 +513,26 @@
       justify-content: center;
       cursor: pointer;
       transition: transform .2s, background .2s;
-      box-shadow: 0 3px 12px rgba(0,0,0,.15);
+      box-shadow: 0 2px 10px rgba(0,0,0,.16);
     }
-    .look-dot:hover { transform: scale(1.25); background: var(--amber); }
-    .look-dot::after {
-      content: '+';
-      font-size: .9rem;
-      font-weight: 700;
-      color: var(--green);
-      line-height: 1;
-    }
+    .look-dot::after { content: '+'; font-size: .85rem; font-weight: 700; color: var(--green); }
+    .look-dot:hover { transform: scale(1.28); background: var(--amber); }
     .look-dot:hover::after { color: #fff; }
-    .dot1 { top: 28%; left: 38%; }
-    .dot2 { top: 58%; left: 62%; }
-    .dot3 { top: 74%; left: 30%; }
+    .dot1 { top: 16%; left: 55%; }
+    .dot2 { top: 44%; left: 30%; }
+    .dot3 { top: 66%; left: 58%; }
+    .dot4 { top: 80%; left: 38%; }
 
-    .look-content { padding-right: 24px; }
+    .look-content { }
     .look-content .section-label { margin-bottom: 8px; }
-    .look-content .section-heading { margin-bottom: 20px; }
-    .look-desc {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--mid);
-      margin-bottom: 36px;
-    }
-    .look-items {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
+    .look-content .section-heading { margin-bottom: 18px; }
+    .look-desc { font-size: .98rem; line-height: 1.8; color: var(--mid); margin-bottom: 32px; }
+    .look-items { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
     .look-item {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 14px 18px;
+      gap: 14px;
+      padding: 13px 16px;
       background: #fff;
       border-radius: 12px;
       border: 1.5px solid rgba(45,106,79,.1);
@@ -402,120 +540,176 @@
       color: inherit;
       transition: border-color .2s, box-shadow .2s;
     }
-    .look-item:hover { border-color: var(--amber); box-shadow: 0 4px 16px rgba(244,168,54,.15); }
+    .look-item:hover { border-color: var(--amber); box-shadow: 0 4px 16px rgba(244,168,54,.14); }
     .look-item-thumb {
-      width: 52px;
-      height: 52px;
+      width: 48px; height: 48px;
       border-radius: 8px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
     }
     .look-item-info { flex: 1; }
-    .look-item-name { font-weight: 600; font-size: .9rem; margin-bottom: 2px; }
-    .look-item-price { font-size: .8rem; color: var(--green); font-weight: 500; }
-    .look-item-arrow {
-      color: var(--mid);
-      font-size: 1rem;
-      transition: color .2s, transform .2s;
-    }
+    .look-item-name { font-weight: 600; font-size: .88rem; margin-bottom: 1px; }
+    .look-item-price { font-size: .78rem; color: var(--green); font-weight: 500; }
+    .look-item-arrow { color: var(--mid); transition: color .2s, transform .2s; }
     .look-item:hover .look-item-arrow { color: var(--terra); transform: translateX(3px); }
 
-    /* ══════════════════════════════════════════
-       4. PRESS QUOTE
-    ══════════════════════════════════════════ */
+    /* ══════════════════
+       5. PRESS QUOTE
+    ══════════════════ */
     .quote {
       padding: 96px 48px;
-      background: var(--green);
+      background: var(--dark);
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 500px 300px at 20% 50%, rgba(244,168,54,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 80% 50%, rgba(45,106,79,.1) 0%, transparent 70%);
+      pointer-events: none;
     }
     .quote-mark {
       font-family: 'Playfair Display', serif;
       font-size: 6rem;
-      line-height: .6;
+      line-height: .5;
       color: var(--amber);
-      opacity: .6;
+      opacity: .5;
       display: block;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .quote-text {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      font-size: clamp(1.4rem, 3.2vw, 2.3rem);
       font-style: italic;
-      color: #fff;
-      max-width: 800px;
-      margin: 0 auto 32px;
-      line-height: 1.4;
       font-weight: 700;
+      color: #fff;
+      max-width: 820px;
+      margin: 0 auto 28px;
+      line-height: 1.42;
+      position: relative;
     }
     .quote-source {
-      font-size: .85rem;
-      font-weight: 600;
-      letter-spacing: .14em;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--amber);
     }
 
-    /* ══════════════════════════════════════════
-       5. LIFESTYLE PHOTOGRAPHY
-    ══════════════════════════════════════════ */
+    /* ══════════════════
+       6. LIFESTYLE STRIP
+    ══════════════════ */
     .lifestyle {
-      padding: 100px 0;
+      padding: 96px 0;
       background: var(--cream);
       overflow: hidden;
     }
     .lifestyle-header {
       padding: 0 48px;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
       text-align: center;
     }
     .lifestyle-strip {
       display: flex;
-      gap: 24px;
-      padding: 0 48px;
+      gap: 20px;
+      padding: 0 48px 20px;
       overflow-x: auto;
       scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      cursor: grab;
     }
+    .lifestyle-strip:active { cursor: grabbing; }
     .lifestyle-strip::-webkit-scrollbar { display: none; }
     .lifestyle-photo {
       flex-shrink: 0;
       border-radius: 20px;
       overflow: hidden;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .lifestyle-photo:nth-child(odd) { width: 420px; height: 560px; }
-    .lifestyle-photo:nth-child(even) { width: 340px; height: 440px; margin-top: 60px; }
+    .lifestyle-photo:nth-child(odd)  { width: 400px; height: 520px; }
+    .lifestyle-photo:nth-child(even) { width: 320px; height: 420px; margin-top: 56px; }
 
-    .ls-bg1 { background: linear-gradient(160deg, #74c69d 0%, #1b4332 100%); }
-    .ls-bg2 { background: linear-gradient(160deg, #fde68a 0%, #E07B54 100%); }
-    .ls-bg3 { background: linear-gradient(160deg, #b7e4c7 0%, #2D6A4F 100%); }
+    .ls1 { background: linear-gradient(155deg, #fde68a 0%, #E07B54 55%, #b83a18 100%); }
+    .ls2 { background: linear-gradient(155deg, #d8f3dc 0%, #2D6A4F 100%); }
+    .ls3 { background: linear-gradient(155deg, #fce7f3 0%, #e07b9c 100%); }
+    .ls4 { background: linear-gradient(155deg, #dbeafe 0%, #6ea8c9 100%); }
 
-    .lifestyle-photo .placeholder-plant {
-      font-size: 6rem;
-      opacity: .5;
-    }
-    .lifestyle-photo-caption {
+    .lifestyle-photo .ls-emoji { font-size: 6rem; opacity: .55; }
+    .lifestyle-caption {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      background: rgba(253,246,227,.9);
-      padding: 8px 14px;
+      bottom: 16px; left: 16px;
+      background: rgba(253,246,227,.92);
+      padding: 7px 13px;
       border-radius: 8px;
-      font-size: .8rem;
-      font-weight: 600;
+      font-size: .75rem;
+      font-weight: 700;
       color: var(--dark);
     }
 
-    /* parallax handled via JS */
+    /* ══════════════════
+       7. UPSELL ROW
+    ══════════════════ */
+    .upsell {
+      padding: 96px 48px;
+      background: var(--light);
+    }
+    .upsell-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .upsell-header .section-heading { margin-top: 8px; }
+    .upsell-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .upsell-card {
+      text-decoration: none;
+      color: inherit;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      border: 1.5px solid rgba(45,106,79,.08);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .upsell-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); border-color: var(--amber); }
+    .upsell-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .uc1 { background: linear-gradient(145deg, #e0e7ff, #818cf8); }
+    .uc2 { background: linear-gradient(145deg, #fef9c3, #fbbf24); }
+    .uc3 { background: linear-gradient(145deg, #fce7f3, #f472b6); }
+    .upsell-body { padding: 20px; }
+    .upsell-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .upsell-tagline { font-size: .8rem; color: var(--mid); margin-bottom: 14px; line-height: 1.55; }
+    .upsell-price { font-weight: 700; color: var(--green); font-size: .9rem; }
 
-    /* ══════════════════════════════════════════
-       6. BRAND STORY
-    ══════════════════════════════════════════ */
+    /* ══════════════════
+       8. BRAND STORY
+    ══════════════════ */
     .about {
-      padding: 100px 48px;
+      padding: 96px 48px;
       background: #fff;
     }
     .about-inner {
@@ -527,183 +721,287 @@
       align-items: center;
     }
     .about-content .section-label { margin-bottom: 10px; }
-    .about-content .section-heading { margin-bottom: 24px; }
-    .about-body {
-      color: var(--mid);
-      line-height: 1.85;
-      font-size: 1rem;
-    }
-    .about-body p + p { margin-top: 18px; }
+    .about-content .section-heading { margin-bottom: 22px; }
+    .about-body { color: var(--mid); line-height: 1.9; font-size: .98rem; }
+    .about-body p + p { margin-top: 16px; }
     .about-body strong { color: var(--dark); }
-    .about-cta { margin-top: 40px; }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 32px;
+      margin-bottom: 36px;
+    }
+    .about-pillar {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid rgba(45,106,79,.1);
+    }
+    .about-pillar-title { font-weight: 700; font-size: .82rem; color: var(--dark); margin-bottom: 3px; }
+    .about-pillar-desc { font-size: .75rem; color: var(--mid); line-height: 1.5; }
 
     .about-visual {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
     .about-tile {
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3rem;
+      font-size: 2.8rem;
     }
-    .about-tile:nth-child(1) { aspect-ratio: 1; background: linear-gradient(135deg, #d8f3dc 0%, #74c69d 100%); }
-    .about-tile:nth-child(2) { aspect-ratio: 1; background: linear-gradient(135deg, #fdebd0 0%, #E07B54 100%); margin-top: 32px; }
-    .about-tile:nth-child(3) { aspect-ratio: 1; background: linear-gradient(135deg, #fef9c3 0%, #F4A836 100%); }
-    .about-tile:nth-child(4) { aspect-ratio: 1; background: linear-gradient(135deg, #b7e4c7 0%, #2D6A4F 100%); margin-top: -32px; }
+    .about-tile:nth-child(1) { aspect-ratio: 1; background: linear-gradient(135deg, #fde68a, #F4A836); }
+    .about-tile:nth-child(2) { aspect-ratio: 1; background: linear-gradient(135deg, #fce7f3, #E07B54); margin-top: 28px; }
+    .about-tile:nth-child(3) { aspect-ratio: 1; background: linear-gradient(135deg, #d8f3dc, #2D6A4F); }
+    .about-tile:nth-child(4) { aspect-ratio: 1; background: linear-gradient(135deg, #dbeafe, #6ea8c9); margin-top: -28px; }
 
-    /* ══════════════════════════════════════════
-       7. FOOTER
-    ══════════════════════════════════════════ */
+    /* ══════════════════
+       9. FOOTER
+    ══════════════════ */
     footer {
       background: var(--dark);
-      color: rgba(255,255,255,.75);
+      color: rgba(255,255,255,.72);
       padding: 80px 48px 48px;
     }
     .footer-inner {
       max-width: 1100px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 48px;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 56px;
       padding-bottom: 56px;
-      border-bottom: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
-    .footer-brand .nav-logo { color: var(--amber); display: block; margin-bottom: 14px; }
-    .footer-tagline { font-size: .9rem; line-height: 1.6; opacity: .7; }
-    .footer-social { display: flex; gap: 14px; margin-top: 24px; }
+    .footer-brand .nav-logo { color: var(--amber); display: block; margin-bottom: 12px; }
+    .footer-tagline { font-size: .875rem; line-height: 1.65; opacity: .65; }
+    .footer-social { display: flex; gap: 12px; margin-top: 24px; }
     .social-icon {
-      width: 38px; height: 38px;
+      width: 36px; height: 36px;
       border-radius: 50%;
-      background: rgba(255,255,255,.08);
+      background: rgba(255,255,255,.07);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: .85rem;
+      font-size: .8rem;
       text-decoration: none;
       color: #fff;
       transition: background .2s, transform .2s;
     }
     .social-icon:hover { background: var(--amber); color: var(--dark); transform: translateY(-2px); }
-
     .footer-col h4 {
-      font-size: .75rem;
+      font-size: .72rem;
       font-weight: 700;
-      letter-spacing: .12em;
+      letter-spacing: .14em;
       text-transform: uppercase;
       color: var(--amber);
       margin-bottom: 18px;
     }
-
-    .newsletter-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .newsletter-form { display: flex; gap: 8px; margin-top: 6px; }
     .newsletter-input {
       flex: 1;
       padding: 10px 16px;
       border-radius: 100px;
-      border: 1.5px solid rgba(255,255,255,.15);
-      background: rgba(255,255,255,.07);
+      border: 1.5px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
       color: #fff;
-      font-size: .875rem;
+      font-size: .85rem;
       font-family: inherit;
       outline: none;
       transition: border-color .2s;
     }
-    .newsletter-input::placeholder { color: rgba(255,255,255,.35); }
+    .newsletter-input::placeholder { color: rgba(255,255,255,.3); }
     .newsletter-input:focus { border-color: var(--amber); }
     .newsletter-btn {
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 100px;
       background: var(--amber);
       color: var(--dark);
-      font-weight: 600;
-      font-size: .85rem;
+      font-weight: 700;
+      font-size: .82rem;
       border: none;
       cursor: pointer;
       font-family: inherit;
       transition: background .2s, transform .2s;
+      white-space: nowrap;
     }
     .newsletter-btn:hover { background: var(--terra); color: #fff; transform: translateY(-1px); }
-
     .contact-list { list-style: none; }
-    .contact-list li { margin-bottom: 10px; font-size: .875rem; opacity: .7; }
+    .contact-list li { margin-bottom: 9px; font-size: .85rem; opacity: .65; }
     .contact-list a { color: inherit; text-decoration: none; transition: opacity .2s; }
     .contact-list a:hover { opacity: 1; }
-
     .footer-bottom {
       max-width: 1100px;
       margin: 0 auto;
-      padding-top: 32px;
+      padding-top: 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: .8rem;
-      opacity: .45;
+      font-size: .78rem;
+      opacity: .38;
     }
 
-    /* ══════════════════════════════════════════
+    /* ══════════════════
        RESPONSIVE
-    ══════════════════════════════════════════ */
+    ══════════════════ */
+    @media (max-width: 1100px) {
+      .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
     @media (max-width: 960px) {
-      nav { padding: 16px 24px; }
+      nav { padding: 14px 24px; }
       .nav-links { display: none; }
-      .new-in, .look, .about, .quote, .lifestyle { padding-left: 24px; padding-right: 24px; }
+      .hero { grid-template-columns: 1fr; padding: 110px 28px 64px; gap: 40px; }
+      .hero-right { max-width: 500px; margin: 0 auto; }
+      .hero-stats { gap: 24px; }
+      .categories, .new-in, .look, .upsell, .about { padding-left: 28px; padding-right: 28px; }
       .products-grid { grid-template-columns: repeat(2, 1fr); }
       .look-inner { grid-template-columns: 1fr; gap: 40px; }
-      .look-content { padding-right: 0; order: -1; }
+      .look-content { order: -1; }
+      .upsell-grid { grid-template-columns: 1fr 1fr; }
       .about-inner { grid-template-columns: 1fr; gap: 40px; }
-      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
-      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
-      .lifestyle-strip { padding: 0 24px; }
-      .lifestyle-header { padding: 0 24px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+      .cat-grid { grid-template-columns: repeat(4, 1fr); }
     }
-
-    @media (max-width: 580px) {
-      .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
-      .hero { padding: 120px 20px 60px; }
-      .new-in-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.6rem; }
+      .products-grid { gap: 16px; }
+      .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .cat-icon { font-size: 1.8rem; border-radius: 14px; }
+      .upsell-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .hero-right { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
+  <nav id="nav">
     <a href="#" class="nav-logo">Planty</a>
     <ul class="nav-links">
-      <li><a href="#new-in">Shop</a></li>
-      <li><a href="#look">Look</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#categories">Shop</a></li>
+      <li><a href="#new-in">New in</a></li>
+      <li><a href="#look">Looks</a></li>
+      <li><a href="#about">Our story</a></li>
       <li><a href="#footer">Contact</a></li>
       <li><a href="#" class="nav-cta">Get growing</a></li>
     </ul>
   </nav>
 
-  <!-- 1. HERO -->
+  <!-- ─── 1. HERO ─── -->
   <section class="hero" id="home">
-    <div class="hero-bg-blob blob1"></div>
-    <div class="hero-bg-blob blob2"></div>
-    <div class="hero-bg-blob blob3"></div>
-    <div class="hero-inner reveal">
-      <span class="hero-tag">New arrivals just landed 🌿</span>
-      <h1 class="display">Bring the <em>wild</em> indoors.</h1>
-      <p class="hero-sub">Rare plants, handpicked pots, and living décor — curated for people who believe their home should feel like a jungle.</p>
-      <a href="#" class="btn btn-primary">Shop the collection</a>
-      <a href="#look" class="btn btn-outline">Shop the look</a>
-      <div class="hero-scroll">
-        scroll
-        <span></span>
+    <div class="hero-left reveal">
+      <span class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        New summer drops just landed
+      </span>
+      <h1 class="display">Dress for the<br><em>garden</em> you want.</h1>
+      <p class="hero-sub">Apparel, tools & décor for the modern flower farmer. Feminine, outdoorsy, creative — never corporate, never boring.</p>
+      <div class="hero-btns">
+        <a href="#new-in" class="btn btn-primary">Shop the collection</a>
+        <a href="#look" class="btn btn-outline">Shop the look</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-label">Product categories</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">4.9★</div>
+          <div class="hero-stat-label">Average rating</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">Free</div>
+          <div class="hero-stat-label">Shipping over $60</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <div class="hero-card hc-bg1">
+        <span class="hero-card-emoji">🌻</span>
+        <span class="hero-card-label">Garden Hat</span>
+        <span class="hero-card-badge">New</span>
+      </div>
+      <div class="hero-card hc-bg2">
+        <span class="hero-card-emoji">🧤</span>
+        <span class="hero-card-label">BloomGuard Gloves</span>
+      </div>
+      <div class="hero-card hc-bg3">
+        <span class="hero-card-emoji">👗</span>
+        <span class="hero-card-label">Garden Dress</span>
+        <span class="hero-card-badge">Trending</span>
       </div>
     </div>
   </section>
 
-  <!-- 2. NEW IN -->
+  <!-- MARQUEE -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-inner">
+      <!-- duplicated for seamless loop -->
+      <span class="marquee-item"><span class="marquee-dot"></span>Cute gardening gloves</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Wide-brim sun hats</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Denim overalls</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Garden boots</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Floral dresses</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Botanical umbrellas</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Flower lamps</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Free shipping over $60</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Cute gardening gloves</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Wide-brim sun hats</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Denim overalls</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Garden boots</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Floral dresses</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Botanical umbrellas</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Flower lamps</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Free shipping over $60</span>
+    </div>
+  </div>
+
+  <!-- ─── 2. SHOP BY CATEGORY ─── -->
+  <section class="categories" id="categories">
+    <div class="categories-header reveal">
+      <div>
+        <p class="section-label">Everything you need</p>
+        <h2 class="section-heading display">Shop by category</h2>
+      </div>
+      <a href="#">View all →</a>
+    </div>
+    <div class="cat-grid reveal">
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci1">🧤</div>
+        <span class="cat-name">Garden Gloves</span>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci2">👒</div>
+        <span class="cat-name">Sun Hats</span>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci3">👖</div>
+        <span class="cat-name">Overalls</span>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci4">👢</div>
+        <span class="cat-name">Garden Boots</span>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci5">👗</div>
+        <span class="cat-name">Dresses</span>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci6">☂️</div>
+        <span class="cat-name">Umbrellas</span>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="cat-icon ci7">🪔</div>
+        <span class="cat-name">Flower Lamps</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── 3. NEW IN ─── -->
   <section class="new-in" id="new-in">
     <div class="new-in-header reveal">
       <div>
@@ -715,86 +1013,107 @@
     <div class="products-grid">
 
       <a href="#" class="product-card reveal">
-        <div class="product-img img-plant1">
-          <div class="placeholder-plant">🌿</div>
+        <div class="product-img pg1">
+          <div class="product-img-inner">🧤</div>
           <span class="product-badge">New</span>
+          <span class="product-wishlist">♡</span>
         </div>
-        <div class="product-name">Monstera Albo</div>
-        <div class="product-sub">Variegated beauty, rare & bold</div>
-        <div class="product-price">$89.00</div>
-        <span class="product-shop">Shop now →</span>
+        <div class="product-name">BloomGuard Floral Gloves</div>
+        <div class="product-sub">Breathable canvas · touchscreen tips</div>
+        <div class="product-footer">
+          <span class="product-price">$28.00</span>
+          <span class="product-shop">Shop now →</span>
+        </div>
       </a>
 
       <a href="#" class="product-card reveal">
-        <div class="product-img img-plant2">
-          <div class="placeholder-plant">🪴</div>
+        <div class="product-img pg2">
+          <div class="product-img-inner">👒</div>
           <span class="product-badge">Trending</span>
+          <span class="product-wishlist">♡</span>
         </div>
-        <div class="product-name">Terracotta Planter Set</div>
-        <div class="product-sub">Handmade, earth-fired warmth</div>
-        <div class="product-price">$54.00</div>
-        <span class="product-shop">Shop now →</span>
+        <div class="product-name">Wildflower Garden Hat</div>
+        <div class="product-sub">Oversized brim · ponytail opening</div>
+        <div class="product-footer">
+          <span class="product-price">$42.00</span>
+          <span class="product-shop">Shop now →</span>
+        </div>
       </a>
 
       <a href="#" class="product-card reveal">
-        <div class="product-img img-plant3">
-          <div class="placeholder-plant">🌱</div>
+        <div class="product-img pg3">
+          <div class="product-img-inner">👗</div>
+          <span class="product-wishlist">♡</span>
         </div>
-        <div class="product-name">Golden Pothos Bundle</div>
-        <div class="product-sub">Easy-care, trailing magic</div>
-        <div class="product-price">$34.00</div>
-        <span class="product-shop">Shop now →</span>
+        <div class="product-name">Garden Picnic Dress</div>
+        <div class="product-sub">Bright plaid · puff sleeves · pockets</div>
+        <div class="product-footer">
+          <span class="product-price">$68.00</span>
+          <span class="product-shop">Shop now →</span>
+        </div>
       </a>
 
       <a href="#" class="product-card reveal">
-        <div class="product-img img-plant4">
-          <div class="placeholder-plant">🌺</div>
+        <div class="product-img pg4">
+          <div class="product-img-inner">👖</div>
           <span class="product-badge">Staff pick</span>
+          <span class="product-wishlist">♡</span>
         </div>
-        <div class="product-name">Bird of Paradise XL</div>
-        <div class="product-sub">Statement floor plant, 4ft+</div>
-        <div class="product-price">$149.00</div>
-        <span class="product-shop">Shop now →</span>
+        <div class="product-name">Harvest Day Overalls</div>
+        <div class="product-sub">Durable denim · deep tool pockets</div>
+        <div class="product-footer">
+          <span class="product-price">$94.00</span>
+          <span class="product-shop">Shop now →</span>
+        </div>
       </a>
 
     </div>
   </section>
 
-  <!-- 3. SHOP THE LOOK -->
+  <!-- ─── 4. SHOP THE LOOK ─── -->
   <section class="look" id="look">
     <div class="look-inner">
       <div class="look-image-wrap reveal">
-        <div class="look-main-img">🌴</div>
-        <div class="look-dot dot1" title="Monstera Albo"></div>
-        <div class="look-dot dot2" title="Terracotta Planter"></div>
-        <div class="look-dot dot3" title="Woven Basket Stand"></div>
+        <div class="look-main-img">🌻</div>
+        <div class="look-dot dot1" title="Wildflower Garden Hat"></div>
+        <div class="look-dot dot2" title="Garden Breeze Shirt"></div>
+        <div class="look-dot dot3" title="Harvest Day Overalls"></div>
+        <div class="look-dot dot4" title="Wildflower Garden Boots"></div>
       </div>
       <div class="look-content reveal">
-        <p class="section-label">Curated styling</p>
+        <p class="section-label">The flower farmer fit</p>
         <h2 class="section-heading display">Shop the look</h2>
-        <p class="look-desc">Every corner of your home is a canvas. We put together this lush, layered scene so you can shop every piece in it — no design degree needed.</p>
+        <p class="look-desc">You don't need a farm to dress like a flower farmer. We styled the full morning-in-the-garden fit so you can shop every single piece — tap the dots or browse below.</p>
         <div class="look-items">
           <a href="#" class="look-item">
-            <div class="look-item-thumb img-plant1" style="border-radius:8px;">🌿</div>
+            <div class="look-item-thumb" style="background:linear-gradient(145deg,#d8f3dc,#2D6A4F);">👒</div>
             <div class="look-item-info">
-              <div class="look-item-name">Monstera Albo</div>
-              <div class="look-item-price">$89.00</div>
-            </div>
-            <span class="look-item-arrow">→</span>
-          </a>
-          <a href="#" class="look-item">
-            <div class="look-item-thumb img-plant2" style="border-radius:8px;">🪴</div>
-            <div class="look-item-info">
-              <div class="look-item-name">Terracotta Planter</div>
-              <div class="look-item-price">$54.00</div>
-            </div>
-            <span class="look-item-arrow">→</span>
-          </a>
-          <a href="#" class="look-item">
-            <div class="look-item-thumb" style="border-radius:8px; background:linear-gradient(135deg,#fdebd0,#c69c6d); font-size:1.5rem; display:flex; align-items:center; justify-content:center;">🧺</div>
-            <div class="look-item-info">
-              <div class="look-item-name">Woven Basket Stand</div>
+              <div class="look-item-name">Wildflower Garden Hat</div>
               <div class="look-item-price">$42.00</div>
+            </div>
+            <span class="look-item-arrow">→</span>
+          </a>
+          <a href="#" class="look-item">
+            <div class="look-item-thumb" style="background:linear-gradient(145deg,#dbeafe,#6ea8c9);">👕</div>
+            <div class="look-item-info">
+              <div class="look-item-name">Garden Breeze Shirt (UPF 50+)</div>
+              <div class="look-item-price">$52.00</div>
+            </div>
+            <span class="look-item-arrow">→</span>
+          </a>
+          <a href="#" class="look-item">
+            <div class="look-item-thumb" style="background:linear-gradient(145deg,#dbeafe,#6ea8c9);">👖</div>
+            <div class="look-item-info">
+              <div class="look-item-name">Harvest Day Overalls</div>
+              <div class="look-item-price">$94.00</div>
+            </div>
+            <span class="look-item-arrow">→</span>
+          </a>
+          <a href="#" class="look-item">
+            <div class="look-item-thumb" style="background:linear-gradient(145deg,#fce7f3,#e07b9c);">👢</div>
+            <div class="look-item-info">
+              <div class="look-item-name">Wildflower Garden Boots</div>
+              <div class="look-item-price">$76.00</div>
             </div>
             <span class="look-item-arrow">→</span>
           </a>
@@ -804,68 +1123,124 @@
     </div>
   </section>
 
-  <!-- 4. PRESS QUOTE -->
+  <!-- ─── 5. PRESS QUOTE ─── -->
   <section class="quote">
     <div class="reveal">
       <span class="quote-mark">"</span>
-      <p class="quote-text">Planty isn't just a plant shop — it's a whole vibe. The kind of space that makes you want to quit your job, buy a greenhouse, and never look back.</p>
-      <span class="quote-source">— Architectural Digest, 2024</span>
+      <p class="quote-text">Planty has figured out what the cottagecore girl actually wants to buy: the feeling of being a flower farmer, packaged beautifully and delivered to her door.</p>
+      <span class="quote-source">— Gardens Illustrated, 2024</span>
     </div>
   </section>
 
-  <!-- 5. LIFESTYLE -->
+  <!-- ─── 6. LIFESTYLE STRIP ─── -->
   <section class="lifestyle" id="lifestyle">
     <div class="lifestyle-header reveal">
-      <p class="section-label">Life in green</p>
-      <h2 class="section-heading display">Plants in the wild</h2>
+      <p class="section-label">The Planty life</p>
+      <h2 class="section-heading display">Bloom wherever you are</h2>
     </div>
-    <div class="lifestyle-strip">
-      <div class="lifestyle-photo ls-bg1 reveal">
-        <div class="placeholder-plant">🌿</div>
-        <span class="lifestyle-photo-caption">Living room jungle</span>
+    <div class="lifestyle-strip" id="lifestyleStrip">
+      <div class="lifestyle-photo ls1 reveal">
+        <span class="ls-emoji">🌻</span>
+        <span class="lifestyle-caption">Garden morning ritual</span>
       </div>
-      <div class="lifestyle-photo ls-bg2 reveal">
-        <div class="placeholder-plant">🌸</div>
-        <span class="lifestyle-photo-caption">Kitchen windowsill</span>
+      <div class="lifestyle-photo ls2 reveal">
+        <span class="ls-emoji">🌿</span>
+        <span class="lifestyle-caption">Farmers market run</span>
       </div>
-      <div class="lifestyle-photo ls-bg3 reveal">
-        <div class="placeholder-plant">🌴</div>
-        <span class="lifestyle-photo-caption">Bedroom oasis</span>
+      <div class="lifestyle-photo ls3 reveal">
+        <span class="ls-emoji">🌸</span>
+        <span class="lifestyle-caption">Golden hour in the plot</span>
+      </div>
+      <div class="lifestyle-photo ls4 reveal">
+        <span class="ls-emoji">☀️</span>
+        <span class="lifestyle-caption">Sunday slow living</span>
       </div>
     </div>
   </section>
 
-  <!-- 6. ABOUT -->
+  <!-- ─── 7. UPSELL ROW ─── -->
+  <section class="upsell">
+    <div class="upsell-header reveal">
+      <p class="section-label">Complete the vibe</p>
+      <h2 class="section-heading display">Don't forget these</h2>
+    </div>
+    <div class="upsell-grid reveal">
+      <a href="#" class="upsell-card">
+        <div class="upsell-img uc1">☂️</div>
+        <div class="upsell-body">
+          <div class="upsell-name">Botanical Bloom Parasol</div>
+          <div class="upsell-tagline">Bring a little garden with you everywhere. UV protection, vintage handle.</div>
+          <div class="upsell-price">$38.00</div>
+        </div>
+      </a>
+      <a href="#" class="upsell-card">
+        <div class="upsell-img uc2">🪔</div>
+        <div class="upsell-body">
+          <div class="upsell-name">BloomLight Table Lamp</div>
+          <div class="upsell-tagline">When the garden follows you indoors. Warm ambient glow.</div>
+          <div class="upsell-price">$64.00</div>
+        </div>
+      </a>
+      <a href="#" class="upsell-card">
+        <div class="upsell-img uc3">👢</div>
+        <div class="upsell-body">
+          <div class="upsell-name">Wildflower Garden Boots</div>
+          <div class="upsell-tagline">For muddy mornings and blooming afternoons. Waterproof, floral print.</div>
+          <div class="upsell-price">$76.00</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── 8. BRAND STORY ─── -->
   <section class="about" id="about">
     <div class="about-inner">
       <div class="about-content reveal">
         <p class="section-label">Our story</p>
-        <h2 class="section-heading display">We're not just a plant shop.</h2>
+        <h2 class="section-heading display">We're not just a brand.</h2>
         <div class="about-body">
-          <p>Planty started in a tiny apartment with <strong>too many plants and not enough shelves.</strong> Sound familiar? We thought so.</p>
-          <p>We believe your home should feel like a living, breathing thing — wild, layered, full of colour and texture. Products aren't just décor; <strong>they're tools for living better.</strong></p>
-          <p>We tie everything back to creativity and nature. Every plant we carry, every pot we stock — it's chosen because it made us stop and say <em>"oh, wow."</em> We hope our designs make your world more colorful.</p>
+          <p>Planty started with a simple truth: <strong>gardening women are wildly underserved.</strong> Everywhere we looked, the gear was ugly, the clothes were frumpy, and the vibe was all wrong.</p>
+          <p>So we built the brand we actually wanted. <strong>Feminine, outdoorsy, creative, connected to nature.</strong> Products aren't just tools — they're an invitation to live more beautifully.</p>
+          <p>We sell the feeling of being a flower farmer on a golden morning. The cottagecore dream, made real. <em>We hope our designs make your world more colorful.</em></p>
         </div>
-        <div class="about-cta">
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <div class="about-pillar-title">Feminine</div>
+            <div class="about-pillar-desc">Designed for women who want pretty and practical</div>
+          </div>
+          <div class="about-pillar">
+            <div class="about-pillar-title">Outdoorsy</div>
+            <div class="about-pillar-desc">Built to handle real gardens, real mud, real sun</div>
+          </div>
+          <div class="about-pillar">
+            <div class="about-pillar-title">Creative</div>
+            <div class="about-pillar-desc">Every product is a reason to express yourself</div>
+          </div>
+          <div class="about-pillar">
+            <div class="about-pillar-title">Nature-first</div>
+            <div class="about-pillar-desc">Tied back to creativity, seasons & the living world</div>
+          </div>
+        </div>
+        <div>
           <a href="#" class="btn btn-primary">Follow the ferns</a>
           <a href="#" class="btn btn-outline" style="margin-left:14px;">Dig deeper</a>
         </div>
       </div>
       <div class="about-visual reveal">
-        <div class="about-tile">🌱</div>
-        <div class="about-tile">🧡</div>
-        <div class="about-tile">✨</div>
-        <div class="about-tile">🌿</div>
+        <div class="about-tile">🧤</div>
+        <div class="about-tile">🌸</div>
+        <div class="about-tile">👒</div>
+        <div class="about-tile">🌻</div>
       </div>
     </div>
   </section>
 
-  <!-- 7. FOOTER -->
+  <!-- ─── 9. FOOTER ─── -->
   <footer id="footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="#" class="nav-logo">Planty</a>
-        <p class="footer-tagline">Wild, joyful, soulful, dreamy — <br>never corporate. Never boring.</p>
+        <p class="footer-tagline">Wild, joyful, soulful, dreamy —<br>never corporate. Never boring.<br>Made for the modern flower farmer.</p>
         <div class="footer-social">
           <a href="#" class="social-icon" aria-label="Instagram">IG</a>
           <a href="#" class="social-icon" aria-label="Pinterest">P</a>
@@ -874,7 +1249,7 @@
       </div>
       <div class="footer-col">
         <h4>Stay in the loop</h4>
-        <p style="font-size:.85rem; margin-bottom:14px; opacity:.7;">New drops, styling tips, and plant wisdom — straight to your inbox.</p>
+        <p style="font-size:.82rem; margin-bottom:14px; opacity:.6;">New drops, styling tips & garden inspo — straight to your inbox.</p>
         <form class="newsletter-form" onsubmit="return false;">
           <input type="email" class="newsletter-input" placeholder="your@email.com" />
           <button class="newsletter-btn">Plant the seed</button>
@@ -887,6 +1262,7 @@
           <li>Mon – Fri, 9am – 5pm</li>
           <li><a href="#">Shipping info →</a></li>
           <li><a href="#">Returns & care →</a></li>
+          <li><a href="#">Size guide →</a></li>
           <li><a href="#">Plant SOS →</a></li>
         </ul>
       </div>
@@ -898,39 +1274,50 @@
   </footer>
 
   <script>
-    // ── Scroll reveal ──
+    // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          // stagger siblings
-          const siblings = e.target.parentElement.querySelectorAll('.reveal');
-          siblings.forEach((el, i) => {
-            setTimeout(() => el.classList.add('visible'), i * 100);
-          });
-        }
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+        siblings.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 90));
       });
-    }, { threshold: 0.12 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // ── Parallax on lifestyle photos ──
+    // Parallax on lifestyle photos
     const photos = document.querySelectorAll('.lifestyle-photo');
     window.addEventListener('scroll', () => {
-      const scrollY = window.scrollY;
       photos.forEach((ph, i) => {
         const rect = ph.getBoundingClientRect();
         const center = rect.top + rect.height / 2;
-        const offset = (window.innerHeight / 2 - center) * 0.08 * (i % 2 === 0 ? 1 : -1);
+        const offset = (window.innerHeight / 2 - center) * 0.07 * (i % 2 === 0 ? 1 : -1);
         ph.style.transform = `translateY(${offset}px)`;
       });
     }, { passive: true });
 
-    // ── Nav shrink on scroll ──
-    const nav = document.querySelector('nav');
+    // Nav shrink
+    const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
-      nav.style.padding = window.scrollY > 60 ? '12px 48px' : '18px 48px';
+      nav.style.padding = window.scrollY > 60 ? '10px 48px' : '18px 48px';
     }, { passive: true });
+
+    // Lifestyle strip drag scroll
+    const strip = document.getElementById('lifestyleStrip');
+    let isDown = false, startX, scrollLeft;
+    strip.addEventListener('mousedown', e => {
+      isDown = true;
+      startX = e.pageX - strip.offsetLeft;
+      scrollLeft = strip.scrollLeft;
+    });
+    strip.addEventListener('mouseleave', () => isDown = false);
+    strip.addEventListener('mouseup', () => isDown = false);
+    strip.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - strip.offsetLeft;
+      strip.scrollLeft = scrollLeft - (x - startX) * 1.4;
+    });
   </script>
 </body>
 </html>
