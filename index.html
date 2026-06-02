@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planty — Bring the Wild Indoors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber:   #F4A836;
+      --green:   #2D6A4F;
+      --terra:   #E07B54;
+      --cream:   #FDF6E3;
+      --dark:    #1A1A14;
+      --mid:     #5C5C4A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── Typography helpers ── */
+    .display {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* ── Fade-in on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ══════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(253,246,227,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(45,106,79,.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--green);
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--amber);
+      color: var(--dark) !important;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--terra) !important; transform: translateY(-1px); color: #fff !important; }
+
+    /* ══════════════════════════════════════════
+       1. HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 140px 24px 80px;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .hero-bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .blob1 { width: 560px; height: 560px; background: rgba(244,168,54,.22); top: -140px; left: -160px; }
+    .blob2 { width: 400px; height: 400px; background: rgba(45,106,79,.15); bottom: -80px; right: -80px; }
+    .blob3 { width: 280px; height: 280px; background: rgba(224,123,84,.18); top: 60%; left: 50%; transform: translateX(-50%); }
+
+    .hero-inner { position: relative; max-width: 820px; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: var(--dark);
+      margin-bottom: 24px;
+      letter-spacing: -.03em;
+    }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--mid);
+      max-width: 520px;
+      margin: 0 auto 44px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s, background .25s;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--dark);
+      box-shadow: 0 4px 20px rgba(244,168,54,.4);
+    }
+    .btn-primary:hover {
+      background: #e8941e;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(244,168,54,.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 2px solid var(--green);
+      margin-left: 16px;
+    }
+    .btn-outline:hover {
+      background: var(--green);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    .hero-scroll {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--mid);
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .6;
+    }
+    .hero-scroll span { display: block; width: 1px; height: 48px; background: var(--mid); opacity: .4; animation: scrollLine 1.6s ease-in-out infinite; }
+    @keyframes scrollLine { 0%,100%{transform:scaleY(1);opacity:.4} 50%{transform:scaleY(.4);opacity:.15} }
+
+    /* ══════════════════════════════════════════
+       2. NEW IN — 4 featured products
+    ══════════════════════════════════════════ */
+    .section-label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+
+    .new-in {
+      padding: 100px 48px;
+      background: #fff;
+    }
+    .new-in-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+    .new-in-header a {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: .04em;
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 2px;
+      transition: color .2s;
+    }
+    .new-in-header a:hover { color: var(--terra); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .product-card {
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--cream);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+      display: block;
+    }
+    .product-card:hover .product-img img { transform: scale(1.07); }
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--terra);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .product-sub {
+      font-size: .825rem;
+      color: var(--mid);
+      margin-bottom: 10px;
+    }
+    .product-price {
+      font-weight: 600;
+      color: var(--green);
+      font-size: .95rem;
+    }
+    .product-shop {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--amber);
+      transition: color .2s, border-color .2s;
+    }
+    .product-card:hover .product-shop { color: var(--terra); border-color: var(--terra); }
+
+    /* Placeholder images using CSS gradients */
+    .img-plant1 { background: linear-gradient(135deg, #a8d5a2 0%, #2D6A4F 100%); }
+    .img-plant2 { background: linear-gradient(135deg, #f5cba7 0%, #E07B54 100%); }
+    .img-plant3 { background: linear-gradient(135deg, #fdebd0 0%, #F4A836 100%); }
+    .img-plant4 { background: linear-gradient(135deg, #d5e8d4 0%, #52b788 100%); }
+
+    .placeholder-plant {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      opacity: .7;
+    }
+
+    /* ══════════════════════════════════════════
+       3. SHOP THE LOOK
+    ══════════════════════════════════════════ */
+    .look {
+      padding: 100px 48px;
+      background: var(--cream);
+    }
+    .look-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .look-image-wrap {
+      position: relative;
+    }
+    .look-main-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #b7e4c7 0%, #2D6A4F 60%, #1b4332 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+    .look-dot {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      background: #fff;
+      border: 3px solid var(--amber);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+      box-shadow: 0 3px 12px rgba(0,0,0,.15);
+    }
+    .look-dot:hover { transform: scale(1.25); background: var(--amber); }
+    .look-dot::after {
+      content: '+';
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1;
+    }
+    .look-dot:hover::after { color: #fff; }
+    .dot1 { top: 28%; left: 38%; }
+    .dot2 { top: 58%; left: 62%; }
+    .dot3 { top: 74%; left: 30%; }
+
+    .look-content { padding-right: 24px; }
+    .look-content .section-label { margin-bottom: 8px; }
+    .look-content .section-heading { margin-bottom: 20px; }
+    .look-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--mid);
+      margin-bottom: 36px;
+    }
+    .look-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .look-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1.5px solid rgba(45,106,79,.1);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .look-item:hover { border-color: var(--amber); box-shadow: 0 4px 16px rgba(244,168,54,.15); }
+    .look-item-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+    .look-item-info { flex: 1; }
+    .look-item-name { font-weight: 600; font-size: .9rem; margin-bottom: 2px; }
+    .look-item-price { font-size: .8rem; color: var(--green); font-weight: 500; }
+    .look-item-arrow {
+      color: var(--mid);
+      font-size: 1rem;
+      transition: color .2s, transform .2s;
+    }
+    .look-item:hover .look-item-arrow { color: var(--terra); transform: translateX(3px); }
+
+    /* ══════════════════════════════════════════
+       4. PRESS QUOTE
+    ══════════════════════════════════════════ */
+    .quote {
+      padding: 96px 48px;
+      background: var(--green);
+      text-align: center;
+    }
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      line-height: .6;
+      color: var(--amber);
+      opacity: .6;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      font-style: italic;
+      color: #fff;
+      max-width: 800px;
+      margin: 0 auto 32px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+    .quote-source {
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    /* ══════════════════════════════════════════
+       5. LIFESTYLE PHOTOGRAPHY
+    ══════════════════════════════════════════ */
+    .lifestyle {
+      padding: 100px 0;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .lifestyle-header {
+      padding: 0 48px;
+      margin-bottom: 56px;
+      text-align: center;
+    }
+    .lifestyle-strip {
+      display: flex;
+      gap: 24px;
+      padding: 0 48px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lifestyle-strip::-webkit-scrollbar { display: none; }
+    .lifestyle-photo {
+      flex-shrink: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .lifestyle-photo:nth-child(odd) { width: 420px; height: 560px; }
+    .lifestyle-photo:nth-child(even) { width: 340px; height: 440px; margin-top: 60px; }
+
+    .ls-bg1 { background: linear-gradient(160deg, #74c69d 0%, #1b4332 100%); }
+    .ls-bg2 { background: linear-gradient(160deg, #fde68a 0%, #E07B54 100%); }
+    .ls-bg3 { background: linear-gradient(160deg, #b7e4c7 0%, #2D6A4F 100%); }
+
+    .lifestyle-photo .placeholder-plant {
+      font-size: 6rem;
+      opacity: .5;
+    }
+    .lifestyle-photo-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(253,246,227,.9);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* parallax handled via JS */
+
+    /* ══════════════════════════════════════════
+       6. BRAND STORY
+    ══════════════════════════════════════════ */
+    .about {
+      padding: 100px 48px;
+      background: #fff;
+    }
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-content .section-label { margin-bottom: 10px; }
+    .about-content .section-heading { margin-bottom: 24px; }
+    .about-body {
+      color: var(--mid);
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+    .about-body p + p { margin-top: 18px; }
+    .about-body strong { color: var(--dark); }
+    .about-cta { margin-top: 40px; }
+
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .about-tile {
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .about-tile:nth-child(1) { aspect-ratio: 1; background: linear-gradient(135deg, #d8f3dc 0%, #74c69d 100%); }
+    .about-tile:nth-child(2) { aspect-ratio: 1; background: linear-gradient(135deg, #fdebd0 0%, #E07B54 100%); margin-top: 32px; }
+    .about-tile:nth-child(3) { aspect-ratio: 1; background: linear-gradient(135deg, #fef9c3 0%, #F4A836 100%); }
+    .about-tile:nth-child(4) { aspect-ratio: 1; background: linear-gradient(135deg, #b7e4c7 0%, #2D6A4F 100%); margin-top: -32px; }
+
+    /* ══════════════════════════════════════════
+       7. FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.75);
+      padding: 80px 48px 48px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand .nav-logo { color: var(--amber); display: block; margin-bottom: 14px; }
+    .footer-tagline { font-size: .9rem; line-height: 1.6; opacity: .7; }
+    .footer-social { display: flex; gap: 14px; margin-top: 24px; }
+    .social-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      text-decoration: none;
+      color: #fff;
+      transition: background .2s, transform .2s;
+    }
+    .social-icon:hover { background: var(--amber); color: var(--dark); transform: translateY(-2px); }
+
+    .footer-col h4 {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 18px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .newsletter-input {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      font-size: .875rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,.35); }
+    .newsletter-input:focus { border-color: var(--amber); }
+    .newsletter-btn {
+      padding: 10px 20px;
+      border-radius: 100px;
+      background: var(--amber);
+      color: var(--dark);
+      font-weight: 600;
+      font-size: .85rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .2s, transform .2s;
+    }
+    .newsletter-btn:hover { background: var(--terra); color: #fff; transform: translateY(-1px); }
+
+    .contact-list { list-style: none; }
+    .contact-list li { margin-bottom: 10px; font-size: .875rem; opacity: .7; }
+    .contact-list a { color: inherit; text-decoration: none; transition: opacity .2s; }
+    .contact-list a:hover { opacity: 1; }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .8rem;
+      opacity: .45;
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 960px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .new-in, .look, .about, .quote, .lifestyle { padding-left: 24px; padding-right: 24px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .look-inner { grid-template-columns: 1fr; gap: 40px; }
+      .look-content { padding-right: 0; order: -1; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .lifestyle-strip { padding: 0 24px; }
+      .lifestyle-header { padding: 0 24px; }
+    }
+
+    @media (max-width: 580px) {
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .hero { padding: 120px 20px 60px; }
+      .new-in-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Planty</a>
+    <ul class="nav-links">
+      <li><a href="#new-in">Shop</a></li>
+      <li><a href="#look">Look</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#footer">Contact</a></li>
+      <li><a href="#" class="nav-cta">Get growing</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-blob blob1"></div>
+    <div class="hero-bg-blob blob2"></div>
+    <div class="hero-bg-blob blob3"></div>
+    <div class="hero-inner reveal">
+      <span class="hero-tag">New arrivals just landed 🌿</span>
+      <h1 class="display">Bring the <em>wild</em> indoors.</h1>
+      <p class="hero-sub">Rare plants, handpicked pots, and living décor — curated for people who believe their home should feel like a jungle.</p>
+      <a href="#" class="btn btn-primary">Shop the collection</a>
+      <a href="#look" class="btn btn-outline">Shop the look</a>
+      <div class="hero-scroll">
+        scroll
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NEW IN -->
+  <section class="new-in" id="new-in">
+    <div class="new-in-header reveal">
+      <div>
+        <p class="section-label">Fresh drops</p>
+        <h2 class="section-heading display">New in</h2>
+      </div>
+      <a href="#">Shop all →</a>
+    </div>
+    <div class="products-grid">
+
+      <a href="#" class="product-card reveal">
+        <div class="product-img img-plant1">
+          <div class="placeholder-plant">🌿</div>
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-name">Monstera Albo</div>
+        <div class="product-sub">Variegated beauty, rare & bold</div>
+        <div class="product-price">$89.00</div>
+        <span class="product-shop">Shop now →</span>
+      </a>
+
+      <a href="#" class="product-card reveal">
+        <div class="product-img img-plant2">
+          <div class="placeholder-plant">🪴</div>
+          <span class="product-badge">Trending</span>
+        </div>
+        <div class="product-name">Terracotta Planter Set</div>
+        <div class="product-sub">Handmade, earth-fired warmth</div>
+        <div class="product-price">$54.00</div>
+        <span class="product-shop">Shop now →</span>
+      </a>
+
+      <a href="#" class="product-card reveal">
+        <div class="product-img img-plant3">
+          <div class="placeholder-plant">🌱</div>
+        </div>
+        <div class="product-name">Golden Pothos Bundle</div>
+        <div class="product-sub">Easy-care, trailing magic</div>
+        <div class="product-price">$34.00</div>
+        <span class="product-shop">Shop now →</span>
+      </a>
+
+      <a href="#" class="product-card reveal">
+        <div class="product-img img-plant4">
+          <div class="placeholder-plant">🌺</div>
+          <span class="product-badge">Staff pick</span>
+        </div>
+        <div class="product-name">Bird of Paradise XL</div>
+        <div class="product-sub">Statement floor plant, 4ft+</div>
+        <div class="product-price">$149.00</div>
+        <span class="product-shop">Shop now →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 3. SHOP THE LOOK -->
+  <section class="look" id="look">
+    <div class="look-inner">
+      <div class="look-image-wrap reveal">
+        <div class="look-main-img">🌴</div>
+        <div class="look-dot dot1" title="Monstera Albo"></div>
+        <div class="look-dot dot2" title="Terracotta Planter"></div>
+        <div class="look-dot dot3" title="Woven Basket Stand"></div>
+      </div>
+      <div class="look-content reveal">
+        <p class="section-label">Curated styling</p>
+        <h2 class="section-heading display">Shop the look</h2>
+        <p class="look-desc">Every corner of your home is a canvas. We put together this lush, layered scene so you can shop every piece in it — no design degree needed.</p>
+        <div class="look-items">
+          <a href="#" class="look-item">
+            <div class="look-item-thumb img-plant1" style="border-radius:8px;">🌿</div>
+            <div class="look-item-info">
+              <div class="look-item-name">Monstera Albo</div>
+              <div class="look-item-price">$89.00</div>
+            </div>
+            <span class="look-item-arrow">→</span>
+          </a>
+          <a href="#" class="look-item">
+            <div class="look-item-thumb img-plant2" style="border-radius:8px;">🪴</div>
+            <div class="look-item-info">
+              <div class="look-item-name">Terracotta Planter</div>
+              <div class="look-item-price">$54.00</div>
+            </div>
+            <span class="look-item-arrow">→</span>
+          </a>
+          <a href="#" class="look-item">
+            <div class="look-item-thumb" style="border-radius:8px; background:linear-gradient(135deg,#fdebd0,#c69c6d); font-size:1.5rem; display:flex; align-items:center; justify-content:center;">🧺</div>
+            <div class="look-item-info">
+              <div class="look-item-name">Woven Basket Stand</div>
+              <div class="look-item-price">$42.00</div>
+            </div>
+            <span class="look-item-arrow">→</span>
+          </a>
+        </div>
+        <a href="#" class="btn btn-primary">Catch the vibe</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRESS QUOTE -->
+  <section class="quote">
+    <div class="reveal">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Planty isn't just a plant shop — it's a whole vibe. The kind of space that makes you want to quit your job, buy a greenhouse, and never look back.</p>
+      <span class="quote-source">— Architectural Digest, 2024</span>
+    </div>
+  </section>
+
+  <!-- 5. LIFESTYLE -->
+  <section class="lifestyle" id="lifestyle">
+    <div class="lifestyle-header reveal">
+      <p class="section-label">Life in green</p>
+      <h2 class="section-heading display">Plants in the wild</h2>
+    </div>
+    <div class="lifestyle-strip">
+      <div class="lifestyle-photo ls-bg1 reveal">
+        <div class="placeholder-plant">🌿</div>
+        <span class="lifestyle-photo-caption">Living room jungle</span>
+      </div>
+      <div class="lifestyle-photo ls-bg2 reveal">
+        <div class="placeholder-plant">🌸</div>
+        <span class="lifestyle-photo-caption">Kitchen windowsill</span>
+      </div>
+      <div class="lifestyle-photo ls-bg3 reveal">
+        <div class="placeholder-plant">🌴</div>
+        <span class="lifestyle-photo-caption">Bedroom oasis</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-content reveal">
+        <p class="section-label">Our story</p>
+        <h2 class="section-heading display">We're not just a plant shop.</h2>
+        <div class="about-body">
+          <p>Planty started in a tiny apartment with <strong>too many plants and not enough shelves.</strong> Sound familiar? We thought so.</p>
+          <p>We believe your home should feel like a living, breathing thing — wild, layered, full of colour and texture. Products aren't just décor; <strong>they're tools for living better.</strong></p>
+          <p>We tie everything back to creativity and nature. Every plant we carry, every pot we stock — it's chosen because it made us stop and say <em>"oh, wow."</em> We hope our designs make your world more colorful.</p>
+        </div>
+        <div class="about-cta">
+          <a href="#" class="btn btn-primary">Follow the ferns</a>
+          <a href="#" class="btn btn-outline" style="margin-left:14px;">Dig deeper</a>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-tile">🌱</div>
+        <div class="about-tile">🧡</div>
+        <div class="about-tile">✨</div>
+        <div class="about-tile">🌿</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Planty</a>
+        <p class="footer-tagline">Wild, joyful, soulful, dreamy — <br>never corporate. Never boring.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+          <a href="#" class="social-icon" aria-label="Pinterest">P</a>
+          <a href="#" class="social-icon" aria-label="TikTok">TK</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in the loop</h4>
+        <p style="font-size:.85rem; margin-bottom:14px; opacity:.7;">New drops, styling tips, and plant wisdom — straight to your inbox.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" class="newsletter-input" placeholder="your@email.com" />
+          <button class="newsletter-btn">Plant the seed</button>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h4>Say hello</h4>
+        <ul class="contact-list">
+          <li><a href="mailto:hello@planty.com">hello@planty.com</a></li>
+          <li>Mon – Fri, 9am – 5pm</li>
+          <li><a href="#">Shipping info →</a></li>
+          <li><a href="#">Returns & care →</a></li>
+          <li><a href="#">Plant SOS →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Planty. All rights reserved.</span>
+      <span>Made with love, soil & a bit of chaos.</span>
+    </div>
+  </footer>
+
+  <script>
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // stagger siblings
+          const siblings = e.target.parentElement.querySelectorAll('.reveal');
+          siblings.forEach((el, i) => {
+            setTimeout(() => el.classList.add('visible'), i * 100);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Parallax on lifestyle photos ──
+    const photos = document.querySelectorAll('.lifestyle-photo');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      photos.forEach((ph, i) => {
+        const rect = ph.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const offset = (window.innerHeight / 2 - center) * 0.08 * (i % 2 === 0 ? 1 : -1);
+        ph.style.transform = `translateY(${offset}px)`;
+      });
+    }, { passive: true });
+
+    // ── Nav shrink on scroll ──
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.padding = window.scrollY > 60 ? '12px 48px' : '18px 48px';
+    }, { passive: true });
+  </script>
+</body>
+</html>
